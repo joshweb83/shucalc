@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noir Scientific Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- History Panel (Left) -->
+        <div class="history-panel" id="historyPanel">
+            <div class="history-header">
+                <span class="history-title">HISTORY</span>
+                <button class="history-clear" id="clearHistory">Clear</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="history-empty">계산 기록이 없습니다</div>
+            </div>
+        </div>
+
+        <div class="calculator">
+            <div class="brand">
+                <span class="brand-text">NOIR</span>
+                <span class="brand-sub">fx-991</span>
+                <span class="brand-dot"></span>
+            </div>
+            
+            <!-- Mode indicator -->
+            <div class="mode-bar">
+                <span class="mode-item active" id="degMode">DEG</span>
+                <span class="mode-item" id="radMode">RAD</span>
+                <span class="mode-divider">|</span>
+                <span class="mode-item memory-indicator" id="memoryIndicator">M</span>
+                <button class="history-toggle" id="historyToggle" title="히스토리 (H)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </button>
+                <button class="help-toggle" id="helpToggle" title="도움말 (?)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="display">
+                <div class="expression" id="expression"></div>
+                <div class="result" id="result">0</div>
+            </div>
+
+            <!-- Scientific buttons -->
+            <div class="scientific-buttons">
+                <button class="btn sci" data-action="second" data-help="2nd">2nd</button>
+                <button class="btn sci" data-action="pi" data-help="pi">π</button>
+                <button class="btn sci" data-action="e" data-help="e">e</button>
+                <button class="btn sci" data-action="openParen" data-help="openParen">(</button>
+                <button class="btn sci" data-action="closeParen" data-help="closeParen">)</button>
+                
+                <button class="btn sci" data-action="square" data-help="square">x²</button>
+                <button class="btn sci" data-action="cube" data-help="cube">x³</button>
+                <button class="btn sci" data-action="power" data-help="power">xʸ</button>
+                <button class="btn sci" data-action="exp" data-help="exp">eˣ</button>
+                <button class="btn sci" data-action="tenPow" data-help="tenPow">10ˣ</button>
+                
+                <button class="btn sci" data-action="sqrt" data-help="sqrt">√</button>
+                <button class="btn sci" data-action="cbrt" data-help="cbrt">³√</button>
+                <button class="btn sci" data-action="nthroot" data-help="nthroot">ʸ√x</button>
+                <button class="btn sci" data-action="ln" data-help="ln">ln</button>
+                <button class="btn sci" data-action="log" data-help="log">log</button>
+                
+                <button class="btn sci" data-action="sin" data-help="sin">sin</button>
+                <button class="btn sci" data-action="cos" data-help="cos">cos</button>
+                <button class="btn sci" data-action="tan" data-help="tan">tan</button>
+                <button class="btn sci" data-action="factorial" data-help="factorial">n!</button>
+                <button class="btn sci" data-action="inverse" data-help="inverse">1/x</button>
+                
+                <button class="btn sci mem" data-action="mc" data-help="mc">MC</button>
+                <button class="btn sci mem" data-action="mr" data-help="mr">MR</button>
+                <button class="btn sci mem" data-action="mplus" data-help="mplus">M+</button>
+                <button class="btn sci mem" data-action="mminus" data-help="mminus">M−</button>
+                <button class="btn sci" data-action="abs" data-help="abs">|x|</button>
+            </div>
+
+            <!-- Basic buttons -->
+            <div class="buttons">
+                <button class="btn func" data-action="clear" data-help="clear">AC</button>
+                <button class="btn func" data-action="backspace" data-help="backspace">⌫</button>
+                <button class="btn func" data-action="percent" data-help="percent">%</button>
+                <button class="btn operator" data-action="divide" data-help="divide">÷</button>
+                
+                <button class="btn number" data-value="7">7</button>
+                <button class="btn number" data-value="8">8</button>
+                <button class="btn number" data-value="9">9</button>
+                <button class="btn operator" data-action="multiply" data-help="multiply">×</button>
+                
+                <button class="btn number" data-value="4">4</button>
+                <button class="btn number" data-value="5">5</button>
+                <button class="btn number" data-value="6">6</button>
+                <button class="btn operator" data-action="subtract" data-help="subtract">−</button>
+                
+                <button class="btn number" data-value="1">1</button>
+                <button class="btn number" data-value="2">2</button>
+                <button class="btn number" data-value="3">3</button>
+                <button class="btn operator" data-action="add" data-help="add">+</button>
+                
+                <button class="btn number zero" data-value="0">0</button>
+                <button class="btn number" data-action="decimal" data-help="decimal">.</button>
+                <button class="btn equals" data-action="equals" data-help="equals">=</button>
+            </div>
+        </div>
+
+        <!-- Help Panel (Right) -->
+        <div class="help-panel active" id="helpPanel">
+            <div class="help-header">
+                <span class="help-title">GUIDE</span>
+                <span class="help-subtitle">버튼을 hover하면 설명이 나타납니다</span>
+            </div>
+            <div class="help-content" id="helpContent">
+                <div class="help-section">
+                    <div class="help-category">🔢 기본 연산</div>
+                    <div class="help-item">
+                        <span class="help-btn">+ − × ÷</span>
+                        <span class="help-desc">사칙연산 (더하기, 빼기, 곱하기, 나누기)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">=</span>
+                        <span class="help-desc">계산 결과 보기</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">AC</span>
+                        <span class="help-desc">모두 지우기 (All Clear)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">⌫</span>
+                        <span class="help-desc">마지막 숫자 하나 지우기</span>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-category">📐 삼각함수</div>
+                    <div class="help-item">
+                        <span class="help-btn">sin</span>
+                        <span class="help-desc">사인 (직각삼각형의 대변/빗변)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">cos</span>
+                        <span class="help-desc">코사인 (직각삼각형의 밑변/빗변)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">tan</span>
+                        <span class="help-desc">탄젠트 (직각삼각형의 대변/밑변)</span>
+                    </div>
+                    <div class="help-item-note">💡 2nd 누르면 역삼각함수 (sin⁻¹, cos⁻¹, tan⁻¹)</div>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-category">📊 거듭제곱 & 근호</div>
+                    <div class="help-item">
+                        <span class="help-btn">x²</span>
+                        <span class="help-desc">제곱 (예: 3² = 9)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">x³</span>
+                        <span class="help-desc">세제곱 (예: 2³ = 8)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">xʸ</span>
+                        <span class="help-desc">거듭제곱 (예: 2^10 = 1024)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">√</span>
+                        <span class="help-desc">제곱근 (예: √9 = 3)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">³√</span>
+                        <span class="help-desc">세제곱근 (예: ³√8 = 2)</span>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-category">📈 로그 & 지수</div>
+                    <div class="help-item">
+                        <span class="help-btn">log</span>
+                        <span class="help-desc">상용로그 (밑이 10)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">ln</span>
+                        <span class="help-desc">자연로그 (밑이 e≈2.718)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">eˣ</span>
+                        <span class="help-desc">e의 x제곱</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">10ˣ</span>
+                        <span class="help-desc">10의 x제곱</span>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-category">🔣 상수 & 기타</div>
+                    <div class="help-item">
+                        <span class="help-btn">π</span>
+                        <span class="help-desc">원주율 (3.14159...)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">e</span>
+                        <span class="help-desc">자연상수 (2.71828...)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">n!</span>
+                        <span class="help-desc">팩토리얼 (예: 5! = 120)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">|x|</span>
+                        <span class="help-desc">절대값 (예: |-5| = 5)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">%</span>
+                        <span class="help-desc">퍼센트 (÷100)</span>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-category">💾 메모리</div>
+                    <div class="help-item">
+                        <span class="help-btn">MC</span>
+                        <span class="help-desc">메모리 지우기</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">MR</span>
+                        <span class="help-desc">메모리 값 불러오기</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">M+</span>
+                        <span class="help-desc">현재값을 메모리에 더하기</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">M−</span>
+                        <span class="help-desc">현재값을 메모리에서 빼기</span>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <div class="help-category">⚙️ 모드</div>
+                    <div class="help-item">
+                        <span class="help-btn">DEG</span>
+                        <span class="help-desc">각도 모드 (도, 360° 체계)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">RAD</span>
+                        <span class="help-desc">라디안 모드 (2π 체계)</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-btn">2nd</span>
+                        <span class="help-desc">버튼의 2차 기능 활성화</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic help tooltip -->
+            <div class="help-tooltip" id="helpTooltip">
+                <div class="tooltip-title" id="tooltipTitle">버튼 이름</div>
+                <div class="tooltip-desc" id="tooltipDesc">설명이 여기에 표시됩니다</div>
+                <div class="tooltip-example" id="tooltipExample">예시: 2 + 2 = 4</div>
+            </div>
+        </div>
+
+        <div class="reflection"></div>
+
+        <!-- Fireworks Canvas -->
+        <canvas id="fireworksCanvas"></canvas>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
