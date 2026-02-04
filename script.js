@@ -228,10 +228,14 @@ class ScientificCalculator {
         this.tooltipTitle = document.getElementById('tooltipTitle');
         this.tooltipDesc = document.getElementById('tooltipDesc');
         this.tooltipExample = document.getElementById('tooltipExample');
+        this.themeToggle = document.getElementById('themeToggle');
         this.calculator = document.querySelector('.calculator');
         
         // Initialize fireworks
         this.fireworks = new Fireworks(document.getElementById('fireworksCanvas'));
+        
+        // Initialize theme
+        this.currentTheme = this.loadTheme();
         
         this.currentValue = '0';
         this.previousValue = '';
@@ -317,6 +321,9 @@ class ScientificCalculator {
         // Help toggle
         this.helpToggle.addEventListener('click', () => this.toggleHelp());
 
+        // Theme toggle
+        this.themeToggle.addEventListener('click', () => this.toggleTheme());
+
         // Mode toggles
         this.degModeEl.addEventListener('click', () => this.setAngleMode('deg'));
         this.radModeEl.addEventListener('click', () => this.setAngleMode('rad'));
@@ -351,6 +358,36 @@ class ScientificCalculator {
     toggleHelp() {
         this.helpPanel.classList.toggle('active');
         this.helpToggle.classList.toggle('active');
+    }
+
+    // Theme functions
+    toggleTheme() {
+        this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
+        this.applyTheme(this.currentTheme);
+        this.saveTheme(this.currentTheme);
+    }
+
+    applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+    }
+
+    saveTheme(theme) {
+        try {
+            localStorage.setItem('calculator-theme', theme);
+        } catch (e) {
+            console.warn('Could not save theme to localStorage');
+        }
+    }
+
+    loadTheme() {
+        try {
+            const saved = localStorage.getItem('calculator-theme');
+            const theme = saved || 'dark';
+            this.applyTheme(theme);
+            return theme;
+        } catch (e) {
+            return 'dark';
+        }
     }
 
     handleButtonClick(e) {
@@ -402,6 +439,8 @@ class ScientificCalculator {
             this.toggleHistory();
         } else if (key === '?') {
             this.toggleHelp();
+        } else if (key === 't' || key === 'T') {
+            this.toggleTheme();
         }
 
         this.animateResult();
